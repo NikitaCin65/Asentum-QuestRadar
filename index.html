@@ -6,97 +6,252 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Asentum QuestRadar</title>
 <style>
+:root{
+--bg:#080d18;--surface:#101a2b;--surface2:#142139;
+--border:#22334d;--text:#e9f0ff;--muted:#8799b5;
+--blue:#6caaff;--purple:#9984ff;--green:#57d6a5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#e8efff;font-family:Inter,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 .layout{display:flex;min-height:100vh}
-aside{width:230px;padding:28px 20px;background:#0d1525;border-right:1px solid #1b2940}
-.logo{font-size:21px;font-weight:800;color:#70baff;margin-bottom:45px}
-.logo span{color:#8b7bff}
-nav a{display:block;color:#91a1bb;text-decoration:none;padding:13px;margin:6px 0;border-radius:9px}
-nav a:first-child,nav a:hover{background:#192a45;color:white}
-main{flex:1;padding:35px;max-width:1250px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
-h1{font-size:28px;margin:0}
-.subtitle{color:#8999b2;margin-top:8px}
-.status{background:#122c28;color:#65ddb0;padding:9px 13px;border-radius:20px;font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card,.panel{background:#101a2b;border:1px solid #1e2c43;border-radius:15px;padding:21px}
-.card small{color:#91a1bb}
-.card h2{font-size:28px;margin:15px 0 5px}
-.card p{font-size:12px;color:#8292ac;margin:0}
-.section{margin:32px 0 16px;font-size:19px}
-.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.quest{padding:15px 0;border-bottom:1px solid #26334a}
+aside{width:245px;background:#0c1423;border-right:1px solid var(--border);padding:25px 17px;flex-shrink:0}
+.logo{font-size:23px;font-weight:800;padding:8px;margin-bottom:38px}
+.logo span{color:var(--blue)}
+.logo small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:6px;letter-spacing:2px}
+.nav-label{color:#60738e;font-size:10px;letter-spacing:1.5px;padding:12px}
+nav a{display:block;text-decoration:none;color:var(--muted);padding:13px;border-radius:9px;margin:5px 0;font-size:13px;cursor:pointer}
+nav a.active,nav a:hover{background:#1b2b46;color:white}
+.sidebar-bottom{margin-top:50px;padding:15px;background:#111e32;border:1px solid var(--border);border-radius:12px;font-size:12px;color:var(--muted)}
+main{flex:1;padding:35px;max-width:1450px;margin:auto;width:100%;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:15px}
+h1{font-size:27px;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:7px}
+.status{color:var(--green);background:#102b27;padding:9px 13px;border-radius:20px;font-size:11px;white-space:nowrap}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card,.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card small{color:var(--muted);font-size:12px}
+.card h2{font-size:27px;margin:15px 0 6px}
+.card p{color:var(--muted);font-size:11px;margin:0}
+.section-title{font-size:17px;margin:29px 0 15px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.quest{padding:16px 0;border-bottom:1px solid var(--border)}
 .quest:last-child{border:0}
-.quest strong{display:block;margin-bottom:7px}
-.quest small{color:#8999b2}
-.tag{float:right;color:#80baff;background:#172b47;padding:5px 9px;border-radius:7px;font-size:11px}
-.panel p{color:#8999b2;line-height:1.6}
-button{background:#315cba;color:white;border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
-button:hover{background:#4779df}
-footer{color:#65758d;font-size:12px;margin-top:40px}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
-@media(max-width:550px){.layout{display:block}aside{width:100%;padding:15px}.logo{margin-bottom:12px}nav{display:flex;overflow:auto}nav a{white-space:nowrap}main{padding:20px}.cards{grid-template-columns:1fr 1fr}header{align-items:flex-start;gap:12px;flex-direction:column}}
+.quest strong{font-size:13px;display:block;margin-bottom:7px}
+.quest small{color:var(--muted);font-size:11px}
+.tag{float:right;background:#1a2e4a;color:var(--blue);font-size:10px;padding:5px 8px;border-radius:6px}
+button{border:0;background:#3469c4;color:white;padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:600;font-size:12px}
+button:hover{background:#4b80df}
+input{width:100%;background:#091322;border:1px solid #30435f;border-radius:8px;padding:13px;color:white;outline:none;margin:12px 0}
+input:focus{border-color:var(--blue)}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.wallet-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:var(--surface2);border-radius:9px;margin-top:9px}
+.wallet-address{font-size:11px;word-break:break-all}
+.remove{background:#442331;color:#ff9eae;padding:8px 10px;flex-shrink:0}
+.module{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--border)}
+.module:last-child{border:0}
+.module strong{font-size:13px}
+.module small{display:block;color:var(--muted);margin-top:6px;font-size:11px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+footer{color:#62748e;font-size:11px;margin-top:35px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.layout{display:block}aside{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--border)}
+.logo{margin:0 0 10px;font-size:20px} .logo small{display:none}
+.nav-label,.sidebar-bottom{display:none}
+nav{display:flex;overflow-x:auto;gap:5px}
+nav a{white-space:nowrap;padding:10px;margin:0}
+main{padding:20px}
+.grid{grid-template-columns:1fr}
+header{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside>
-<div class="logo">Quest<span>Radar</span></div>
+<div class="logo">Quest<span>Radar</span><small>ASENTUM INTELLIGENCE</small></div>
+<div class="nav-label">WORKSPACE</div>
 <nav>
-<a href="#dashboard">◈ Dashboard</a>
-<a href="#quests">⚡ Quest Board</a>
-<a href="#wallet">◉ Wallet Scanner</a>
-<a href="#analytics">▥ Analytics</a>
-<a href="#about">ⓘ About</a>
+<a class="active" data-page="dashboard">◈ Dashboard</a>
+<a data-page="wallets">◉ Wallet Scanner</a>
+<a data-page="quests">⚡ Quest Board</a>
+<a data-page="analytics">▥ Analytics</a>
+<a data-page="about">ⓘ About</a>
 </nav>
+<div class="sidebar-bottom">
+<strong>NETWORK</strong>
+<p>Asentum ecosystem</p>
+<span style="color:var(--green)">● Interface online</span>
+</div>
 </aside>
-<main id="dashboard">
+<main>
 <header>
 <div>
-<h1>Dashboard</h1>
-<div class="subtitle">Asentum ecosystem intelligence platform</div>
+<h1 id="pageTitle">Dashboard</h1>
+<div class="subtitle">Your Asentum ecosystem activity center</div>
 </div>
-<div class="status">● Platform online</div>
+<div class="status">● QUESTRADAR ONLINE</div>
 </header>
+
+<section class="page active" id="dashboard">
 <div class="cards">
-<div class="card"><small>Tracked wallets</small><h2>0</h2><p>Wallets monitored</p></div>
-<div class="card"><small>Verified quests</small><h2>0</h2><p>Proof-based activities</p></div>
-<div class="card"><small>XP tracked</small><h2>—</h2><p>Awaiting data connection</p></div>
+<div class="card"><small>Tracked wallets</small><h2 id="walletCount">0</h2><p>Saved addresses</p></div>
+<div class="card"><small>Available quests</small><h2>4</h2><p>Activity modules</p></div>
+<div class="card"><small>Verified XP</small><h2>—</h2><p>Awaiting integration</p></div>
 <div class="card"><small>Network</small><h2>ASE</h2><p>Asentum ecosystem</p></div>
 </div>
-<h3 class="section" id="quests">Quest intelligence</h3>
+<h3 class="section-title">Platform modules</h3>
 <div class="grid">
 <div class="panel">
-<h3>Available modules</h3>
-<div class="quest"><span class="tag">Coming soon</span><strong>Wallet Scanner</strong><small>Explore public wallet activity</small></div>
-<div class="quest"><span class="tag">Coming soon</span><strong>XP Intelligence</strong><small>Track XP and ecosystem progress</small></div>
-<div class="quest"><span class="tag">Coming soon</span><strong>Proof Checker</strong><small>Verify on-chain transactions</small></div>
-<div class="quest"><span class="tag">Coming soon</span><strong>Quest Board</strong><small>Organize ecosystem activities</small></div>
+<h3>Quest intelligence</h3>
+<div class="quest"><span class="tag">In development</span><strong>Wallet Scanner</strong><small>Manage and track public wallet addresses</small></div>
+<div class="quest"><span class="tag">Planned</span><strong>XP Intelligence</strong><small>Analyze ecosystem experience and progress</small></div>
+<div class="quest"><span class="tag">Planned</span><strong>Proof Checker</strong><small>Verify on-chain transaction activity</small></div>
+<div class="quest"><span class="tag">Planned</span><strong>Quest Board</strong><small>Organize and track ecosystem tasks</small></div>
 </div>
-<div class="panel" id="wallet">
-<h3>Wallet scanner</h3>
-<p>Enter a public Asentum wallet address to prepare an activity analysis.</p>
-<input id="walletAddress" placeholder="Public wallet address" style="width:100%;padding:12px;background:#091322;border:1px solid #2a3c58;border-radius:8px;color:white;margin-bottom:12px">
-<button onclick="scanWallet()">Analyze wallet</button>
-<p id="scanResult">No wallet analyzed yet.</p>
-</div>
-</div>
-<h3 class="section" id="analytics">Analytics</h3>
 <div class="panel">
-<h3>Activity overview</h3>
-<p>Blockchain data integration is planned for the next development stage.</p>
+<h3>Quick wallet access</h3>
+<p class="muted">Manage your tracked addresses.</p>
+<button onclick="showPage('wallets')">Open Wallet Scanner →</button>
+<p class="muted" id="dashboardWallets">No wallets added yet.</p>
 </div>
-<footer id="about">Asentum QuestRadar · Open-source community project · Not affiliated with Asentum unless officially approved.</footer>
+</div>
+</section>
+
+<section class="page" id="wallets">
+<div class="panel">
+<h3>Wallet Scanner</h3>
+<p class="muted">Add public Asentum wallet addresses to your personal tracking list. No private keys required.</p>
+<input id="walletInput" placeholder="Enter public wallet address" maxlength="120">
+<button onclick="addWallet()">+ Add wallet</button>
+<p class="muted" id="walletMessage">Maximum 20 wallets.</p>
+<h3 class="section-title">Tracked wallets</h3>
+<div id="walletList"></div>
+</div>
+</section>
+
+<section class="page" id="quests">
+<div class="panel">
+<h3>Quest Board</h3>
+<p class="muted">A workspace for organizing useful Asentum ecosystem activities.</p>
+<div id="questList"></div>
+</div>
+</section>
+
+<section class="page" id="analytics">
+<div class="panel">
+<h3>Activity Analytics</h3>
+<p class="muted">Your personal tracking overview.</p>
+<div class="cards">
+<div class="card"><small>Saved wallets</small><h2 id="analyticsWallets">0</h2></div>
+<div class="card"><small>Tracked activities</small><h2 id="analyticsQuests">0</h2></div>
+</div>
+<p class="muted">Real blockchain analytics will appear after RPC integration.</p>
+</div>
+</section>
+
+<section class="page" id="about">
+<div class="panel">
+<h3>About QuestRadar</h3>
+<p class="muted">Asentum QuestRadar is an independent open-source community tool designed to help ecosystem participants organize wallet tracking, quests and on-chain activity analysis.</p>
+<h3>Security</h3>
+<p class="muted">QuestRadar does not request seed phrases or private keys. Wallet tracking information is stored locally in your browser.</p>
+<h3>Project status</h3>
+<p class="muted">Version 0.2 · Initial development</p>
+</div>
+</section>
+
+<footer>Asentum QuestRadar · Independent community project · Not officially affiliated with Asentum.</footer>
 </main>
 </div>
 <script>
-function scanWallet(){
-const address=document.getElementById('walletAddress').value.trim();
-const result=document.getElementById('scanResult');
-if(!address){result.textContent='Please enter a public wallet address.';return;}
-result.textContent='Address submitted: '+address+'. RPC verification will be added in the next release.';
+const STORAGE_KEY='questRadarWallets';
+const tasks=[
+['Wallet activity','Review public wallet activity','Planned'],
+['XP tracking','Organize and review XP progress','Planned'],
+['Contract interaction','Explore ecosystem contract activity','Planned'],
+['Transaction verification','Check transaction confirmations','Planned']
+];
+
+function getWallets(){
+try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').filter(x=>typeof x==='string')}
+catch{return []}
 }
+function saveWallets(data){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+render();
+}
+function showPage(name){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(name).classList.add('active');
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+document.getElementById('pageTitle').textContent=name.charAt(0).toUpperCase()+name.slice(1);
+}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>showPage(a.dataset.page)));
+
+function addWallet(){
+const input=document.getElementById('walletInput');
+const message=document.getElementById('walletMessage');
+const address=input.value.trim();
+if(!address){message.textContent='Enter an address first.';return}
+if(address.length<20||address.length>120){message.textContent='Address length is not valid.';return}
+const wallets=getWallets();
+if(wallets.includes(address)){message.textContent='This address is already tracked.';return}
+if(wallets.length>=20){message.textContent='Maximum of 20 wallets reached.';return}
+wallets.push(address);
+saveWallets(wallets);
+input.value='';
+message.textContent='Wallet saved locally. Blockchain verification is not connected yet.';
+}
+function removeWallet(index){
+const wallets=getWallets();
+wallets.splice(index,1);
+saveWallets(wallets);
+}
+function render(){
+const wallets=getWallets();
+document.getElementById('walletCount').textContent=wallets.length;
+document.getElementById('analyticsWallets').textContent=wallets.length;
+document.getElementById('dashboardWallets').textContent=wallets.length?wallets.length+' wallets saved in this browser.':'No wallets added yet.';
+const list=document.getElementById('walletList');
+list.innerHTML='';
+if(!wallets.length){list.innerHTML='<div class="empty">No wallets tracked yet. Add your first public address above.</div>'}
+wallets.forEach((address,index)=>{
+const item=document.createElement('div');
+item.className='wallet-item';
+const label=document.createElement('span');
+label.className='wallet-address';
+label.textContent=address;
+const remove=document.createElement('button');
+remove.className='remove';
+remove.textContent='Remove';
+remove.addEventListener('click',()=>removeWallet(index));
+item.append(label,remove);
+list.append(item);
+});
+}
+function renderQuests(){
+const list=document.getElementById('questList');
+tasks.forEach(task=>{
+const item=document.createElement('div');
+item.className='module';
+const content=document.createElement('div');
+const strong=document.createElement('strong');
+strong.textContent=task[0];
+const small=document.createElement('small');
+small.textContent=task[1];
+content.append(strong,small);
+const tag=document.createElement('span');
+tag.className='tag';
+tag.textContent=task[2];
+item.append(content,tag);
+list.append(item);
+});
+document.getElementById('analyticsQuests').textContent=tasks.length;
+}
+render();
+renderQuests();
 </script>
 </body>
 </html>
